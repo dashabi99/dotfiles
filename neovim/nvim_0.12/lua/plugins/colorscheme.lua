@@ -1,31 +1,30 @@
 vim.pack.add({
     {
-        src = 'https://github.com/catppuccin/nvim',
-        name = 'catppuccin',
+        src = 'https://github.com/kryptamine/gruber-darker-renaissance',
     },
 })
 
-local catppuccin = require('catppuccin')
-
-catppuccin.setup({
-    -- 设置终端颜色。
-    term_colors = true,
-
-    -- true：显示缓冲区末尾的 ~ 符号。
-    -- false：隐藏缓冲区末尾的 ~ 符号。
-    show_end_of_buffer = true,
-
-    -- 使用终端自身的背景。
-    transparent_background = true,
-
-    integrations = {
-        treesitter = true,
-        gitsigns = true,
-        flash = true,
-        blink_cmp = true,
-        mason = true,
-        snacks = true,
+require('gruber-darker-renaissance').setup({
+    bold = true,
+    italic = {
+        strings = true,
+        comments = true,
+        operators = false,
+        folds = true,
     },
+    invert = {
+        signs = false,
+        tabline = false,
+        visual = false,
+    },
+    undercurl = true,
+    underline = true,
+    transparent = true, -- leave the window background to the terminal; floats stay opaque
+    terminal_colors = true, -- set `g:terminal_color_*`
+    sidebars = { 'qf', 'help' }, -- filetypes with the darker sidebar background
+    plugins = {}, -- every integration is on; set one to false, e.g. `snacks = false`
+    on_colors = function(colors) end,
+    on_highlights = function(highlights, colors) end,
 })
 
 local transparent_groups = {
@@ -95,7 +94,7 @@ vim.api.nvim_create_autocmd('ColorScheme', {
 })
 
 -- 必须在 setup() 之后启用配色。
-vim.cmd.colorscheme('catppuccin-frappe')
+vim.cmd.colorscheme('gruber-darker-renaissance')
 
 -- 确保重新加载这个配置文件时也能立即生效。
 set_transparent()
